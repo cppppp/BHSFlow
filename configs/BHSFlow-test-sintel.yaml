@@ -1,0 +1,29 @@
+# lightning.pytorch==2.4.0
+ckpt_path: your_path
+output_path: outputs/test
+show: false
+max_forward_side: null
+scale_factor: null
+max_show_side: 1000
+save_viz: true
+seed_everything: true
+model:
+  class_path: ptlflow.models.BHSFlow
+  init_args:
+    pyramid_ranges:
+    - 32
+    - 8
+    iters: 12
+    corr_mode: allpairs
+    corr_levels: 1
+    corr_range: 4
+    simple_io: false
+    gamma: 0.8
+    max_flow: 400
+    lr: null
+    wdecay: null
+    warm_start: true
+    separate_fnet: false
+    pretrain: true
+data:
+  test_dataset: sintel

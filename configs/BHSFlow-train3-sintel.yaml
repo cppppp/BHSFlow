@@ -1,0 +1,34 @@
+# lightning.pytorch==2.4.0
+seed_everything: true
+ckpt_path: your_path
+lr: 0.000125
+wdecay: 0.00001
+trainer:
+  max_epochs: 5
+  accumulate_grad_batches: 1
+  gradient_clip_val: 1.0
+  devices: 1,
+model:
+  class_path: ptlflow.models.BHSFlow
+  init_args:
+    pyramid_ranges:
+    - 32
+    - 8
+    iters: 12
+    corr_mode: allpairs
+    corr_levels: 1
+    corr_range: 4
+    simple_io: false
+    gamma: 0.8
+    max_flow: 400
+    warm_start: false
+    separate_fnet: false
+    pretrain: false
+data:
+  train_dataset: sintel_finetune
+  val_dataset: sintel-final-val+kitti-2015-val
+  train_batch_size: 6
+  train_num_workers: 3
+  train_crop_size: [352, 768]
+  train_transform_cuda: false
+  train_transform_fp16: false
